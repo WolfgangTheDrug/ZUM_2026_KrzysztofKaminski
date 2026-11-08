@@ -98,32 +98,58 @@ Uzupełniaj sekcje w zadaniach podanych w nawiasach. Zastępuj teksty w nawiasac
 
 ## Informacje ogólne
 
-* Tytuł: [tytuł projektu]
-* Autor: [imię i nazwisko]
-* Modalność: [tekst, obraz, audio albo dane multimodalne]
-* Problem klasyfikacji: [co jest klasą, ile jest klas]
+* Tytuł: Klasyfikacja produktów modowych ze zbioru Fashion MNIST przy użyciu sieci konwolucyjnych oraz modeli typu pretrained.
+* Autor: Krzysztof Kamiński
+* Modalność: Obraz $28 \times 28 \times 1$ (2D, skala szarości)
+* Problem klasyfikacji: Klasą jest kategoria produktu odzieżowego widocznego na zdjęciu, w sumie jest 10 rozłącznych klas.
 
 ## Problem i pytanie eksperymentalne (Zadanie 1)
 
-[Jaki problem rozwiązujesz i co dokładnie chcesz sprawdzić.]
+Jakie są ograniczenia adaptacji modelu MobileNetV3-Small do monochromatycznych, schematycznych kształtów odzieży i jak bardzo mechanizmy uwagowe lub głębokie sploty przewyższają losowy baseline DummyClassifier w takim zadaniu?
 
 ## Dane i licencja (Zadanie 1)
 
-[Źródło i link, licencja, sposób pobrania, liczba przykładów, lista klas, sposób oznaczenia etykiet, znane ograniczenia.]
+Dane pochodzą z datasetów biblioteki keras - https://keras.io/api/datasets/fashion_mnist/, oryginalnie z *Xiao, Han; Rasul, Kashif; Vollgraf, Roland (2017-09-15). "Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms"*. W związku z tym pobrane zostaną za pomocą API biblioteki Keras.
+Udostępnione są na Licencji MIT (The copyright for Fashion-MNIST is held by Zalando SE. Fashion-MNIST is licensed under the [MIT license](https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE)).
+Zbiór zawiera $70$ tys. próbek w postaci obrazów $28 \times 28 \times 1$.
+Klasą jest kategoria produktu odzieżowego widocznego na zdjęciu, w sumie jest 10 rozłącznych i równolicznych klas oznaczonych następująco
+
+| Label | Description |
+| ----- | ----------- |
+| 0     | T-shirt/top |
+| 1     | Trouser     |
+| 2     | Pullover    |
+| 3     | Dress       |
+| 4     | Coat        |
+| 5     | Sandal      |
+| 6     | Shirt       |
+| 7     | Sneaker     |
+| 8     | Bag         |
+| 9     | Ankle boot  |
+
+![Próbka](data/image.png)
+
+**Ograniczenia**
+Obrazy są niskiej rozdzielczości i w skali szarości, przy czym kazdy produk złapany jest tylko w jednym kadrze.
+Niektóre pary klas naturalnie są bardziej podobne niz inne  (trudniej odrónić sandał od sneakersa niz od t-shirtu).
+Nie są znane zadne znaczące ograniczenia obliczeniowe, dostępu, dystrybucji etc. 
+Przetwarzane dane nie są tez osobowe czy wrazliwe.
 
 ## Protokół (Zadanie 1)
 
-* Jednostka generalizacji: [na przykład recenzja, pacjent, mówca, nagranie źródłowe]
-* Podział: [metoda i uzasadnienie]
-* Metryka główna i pomocnicze: [z uzasadnieniem]
-* Seed: [wartość]
-* Final test: zamrożony w commicie z tagiem `task-1`, identyfikatory w `splits/`. Jeśli podział był później poprawiany, podaj commit poprawionej wersji i opisz zmianę w dzienniku zmian.
+* Jednostka generalizacji: Pojedynczy produkt odzieżowy przedstawiony na ustandaryzowanym zdjęciu (kadr przedstawiający jeden element garderoby na czarnym tle).
+* Podział: $50$ tys. na zbiór treningowy, $10$ tys. na walidacyjny (podział stratyfikowany z kerasowego zbioru treningowego z $60$ tys. próbek) oraz $10$ tys. na testowy.
+Losowanie warstwowe zapewnia zachowanie równoliczności klas.
+* Metryka główna i pomocnicze: Główną metryką będzie F-miara, bo klasy są zbalansowane, ale metryka mocniej karze słabe wyniki na trudnych klasach. Metrykami pomocniczymi będą dokładność i F-miara per klasa oraz macierz omyłek, które pomogą wykryć dysproporcje w błędach I i II rodzaju.
+* W ramach baseline'u uzyty zostanie DummyClassifier z $F\approx 0.10$.
+* Seed: $35258$ uzyty jako hash-seed pythona oraz seed bibliotek random, numpy i keras.
+
 
 | Zbiór | Liczba przykładów | Liczba niezależnych jednostek |
 |---|---|---|
-| train | | |
-| validation | | |
-| final test | | |
+| train | $50$ tys. | $50$ tys. |
+| validation | $10$ tys. | $10$ tys. |
+| final test | $10$ tys. | $10$ tys. |
 
 ## Wyniki (Zadania 2 do 5)
 
@@ -148,11 +174,34 @@ Pełny zapis jest w `final_system.md`. [Krótkie uzasadnienie wyboru na podstawi
 
 ## Reprodukcja
 
-[Wersja Pythona, instalacja środowiska, pobranie danych, kolejność uruchamiania notebooków albo skryptów, sprzęt, przybliżony czas.]
+Python >= 3.13
+
+Projekt powstał przy uzyciu `uv`.
+Więcej informacji o pakiecie: https://docs.astral.sh/uv/getting-started/installation/
+
+Aby zainstalować wymagane pakiety:
+
+```zsh
+uv pip install -r requirements.txt
+```
+
+Notebooki nalezy uruchamiać w kolejności ich numerowania:
+1. `01_data_and_protocol.ipynb` [ok. 60s]
+<!-- [Wersja Pythona, instalacja środowiska, pobranie danych, kolejność uruchamiania notebooków albo skryptów, sprzęt, przybliżony czas.] -->
+
+Do projektu wykorzystano MacBooka Air (2020) z czipem Apple M1.
 
 ## Ograniczenia
 
-[Ograniczenia danych, protokołu i wyników. Czego wynik nie dowodzi.]
+### Ograniczenia danych
+
+Obrazy są niskiej rozdzielczości i w skali szarości, przy czym kazdy produk złapany jest tylko w jednym kadrze.
+Niektóre pary klas naturalnie są bardziej podobne niz inne  (trudniej odrónić sandał od sneakersa niz od t-shirtu).
+
+Nie są znane zadne znaczące ograniczenia obliczeniowe, dostępu, dystrybucji etc. 
+Przetwarzane dane nie są tez osobowe czy wrazliwe.
+
+<!-- [Ograniczenia danych, protokołu i wyników. Czego wynik nie dowodzi.] -->
 
 ## Dziennik zmian
 
@@ -162,4 +211,7 @@ Pełny zapis jest w `final_system.md`. [Krótkie uzasadnienie wyboru na podstawi
 
 ## Licencja projektu
 
-[Na przykład MIT. Dane używane zgodnie z licencją opisaną w sekcji „Dane i licencja”.]
+Kod projektu jest udostępniony na licencji MIT.
+
+Zbiór danych Fashion-MNIST: prawa autorskie należą do Zalando SE, licencja MIT
+(https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE).
