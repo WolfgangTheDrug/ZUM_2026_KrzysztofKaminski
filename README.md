@@ -197,6 +197,7 @@ Do projektu wykorzystano MacBooka Air (2020) z czipem Apple M1.
 
 Obrazy są niskiej rozdzielczości i w skali szarości, przy czym kazdy produk złapany jest tylko w jednym kadrze.
 Niektóre pary klas naturalnie są bardziej podobne niz inne  (trudniej odrónić sandał od sneakersa niz od t-shirtu).
+Nie jest możliwe w pełni potwierdzenie niezależności poszczególnych produktów.
 
 Nie są znane zadne znaczące ograniczenia obliczeniowe, dostępu, dystrybucji etc. 
 Przetwarzane dane nie są tez osobowe czy wrazliwe.
@@ -207,7 +208,7 @@ Przetwarzane dane nie są tez osobowe czy wrazliwe.
 
 | Data | Zadanie | Co zmieniono i dlaczego |
 |---|---|---|
-| | | |
+| 27.11.2026 | 1 | Uwzględniono brak możliwości potwierdzenia niezależności poszczególnych produktów w sekcji [Ograniczenia danych](#ograniczenia-danych),  jednoznacznie rozróżniono identyfikatory pochodzące z oryginalnych zbiorów treningowego i testowego oraz uzupełnićono analizę podobnych obrazów pomiędzy końcowymi zbiorami train, validation i final test zgodnie z zaleceniami prowadzącej po oddaniu zadania. Commit z nowymi  indeksami został otagowany jako `task-1-correction`.   |
 
 ## Licencja projektu
 
