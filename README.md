@@ -186,7 +186,8 @@ uv pip install -r requirements.txt
 ```
 
 Notebooki nalezy uruchamiać w kolejności ich numerowania:
-1. `01_data_and_protocol.ipynb` [ok. 60s]
+1. `01_data_and_protocol.ipynb` [ok. 90s]
+2. `02_baseline.ipynb` [ok. 70s]
 <!-- [Wersja Pythona, instalacja środowiska, pobranie danych, kolejność uruchamiania notebooków albo skryptów, sprzęt, przybliżony czas.] -->
 
 Do projektu wykorzystano MacBooka Air (2020) z czipem Apple M1.

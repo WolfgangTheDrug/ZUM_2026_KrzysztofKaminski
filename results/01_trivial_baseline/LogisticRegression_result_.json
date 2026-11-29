@@ -1,0 +1,16 @@
+{
+    "F1 (makro)": 0.853,
+    "Dokładność": 0.853,
+    "F1 per klasa": {
+        "Klasa 0": 0.809,
+        "Klasa 1": 0.965,
+        "Klasa 2": 0.747,
+        "Klasa 3": 0.867,
+        "Klasa 4": 0.769,
+        "Klasa 5": 0.941,
+        "Klasa 6": 0.624,
+        "Klasa 7": 0.92,
+        "Klasa 8": 0.944,
+        "Klasa 9": 0.943
+    }
+}
